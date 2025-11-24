@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeloDefy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-music"></i> MELODEFY
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="O que quer escutar?">
+            <i class="fas fa-search"></i>
+        </div>
+        <nav>
+            <ul>
+                <li><a onclick="showSection('home')" class="nav-link active">INÍCIO</a></li>
+                <li><a onclick="alert('Esta funcionalidade ainda está em desenvolvimento pelo programador!')" class="nav-link">SOBRE</a></li>
+                <li><a onclick="showSection('my-music')" class="nav-link">MINHAS MÚSICAS</a></li>
+                <li><a onclick="showSection('cifras')" class="nav-link">CIFRAS</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="active-section fade-in">
+            <h2>Artistas mais tocados</h2>
+            <div class="artists-row">
+                <div class="artist-circle"><img src="https://akamai.sscdn.co/uploadfile/letras/fotos/5/4/1/6/5416d9ee2db3cf86b60997a55820c41a.jpg" alt="Guns N Roses"><p>Guns N' Roses</p></div>
+                <div class="artist-circle"><img src="https://thamesandhudson.com.au/cdn/shop/files/9780500030646.jpg?v=1760385036" alt="Oasis"><p>Oasis</p></div>
+                <div class="artist-circle"><img src="https://blog.fritzdobbert.com.br/wp-content/uploads/2018/03/tom-jobim.jpg" alt="Tom Jobim"><p>Tom Jobim</p></div>
+                <div class="artist-circle"><img src="https://s2-g1.glbimg.com/pTM6PQLcWLS2IslGzoCQ7IEfy6w=/0x0:2500x2102/924x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2021/0/p/zc1zBPTd2KGBAAvbOKvg/lpraimundossonoforevis.jpg" alt="Raimundos"><p>Raimundos</p></div>
+                <div class="artist-circle"><img src="https://i.scdn.co/image/ab67616d0000b2732ef73259916f5559222fc62a" alt="CBJR"><p>Charlie Brown Jr</p></div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Músicas fáceis</h2>
+            <div class="music-grid">
+                <div class="music-card" onclick="openPlayer('Skank', 'Acima do Sol')">
+                    <img src="https://akamai.sscdn.co/letras/360x360/albuns/e/3/3/b/16379.jpg" alt="Skank Album">
+                    <h3>ACIMA DO SOL</h3>
+                    <p>SKANK</p>
+                </div>
+                <div class="music-card">
+                    <img src="https://akamai.sscdn.co/letras/360x360/albuns/3/9/9/7/126071725372591.jpg" alt="Natiruts">
+                    <h3>ME NAMORA</h3>
+                    <p>NATIRUTS</p>
+                </div>
+                <div class="music-card">
+                    <img src="https://akamai.sscdn.co/letras/360x360/albuns/5/c/a/9/13008.jpg" alt="Nirvana">
+                    <h3>SOMETHING IN THE WAY</h3>
+                    <p>NIRVANA</p>
+                </div>
+                <div class="music-card">
+                    <img src="https://akamai.sscdn.co/uploadfile/letras/albuns/0/6/c/d/100891741631026.jpg" alt="Legião">
+                    <h3>TEMPO PERDIDO</h3>
+                    <p>LEGIÃO URBANA</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Feedback dos Usuários</h2>
+            <div class="feedback-row">
+                <div class="feedback-card">
+                    <h4>LEIDE DAINE</h4>
+                    <p>Top de mais, consegui tocar minha primeira música. Gratidão!</p>
+                </div>
+                <div class="feedback-card">
+                    <h4>GABRIEL BARBOSA</h4>
+                    <p>Sou iniciante e estou conseguindo tocar aos poucos. Obrigado.</p>
+                </div>
+                <div class="feedback-card">
+                    <h4>ALDILENE BASTOS</h4>
+                    <p>Site sensacional, agora estou ouvindo calcinha preta. "Paulinhaaaa..."</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="player-view" class="fade-in">
+            <button onclick="showSection('home')" style="background:none; border:none; color:white; cursor:pointer; margin-bottom:10px; font-size: 18px;">&larr; Voltar</button>
+            
+            <div class="player-container">
+                <div class="player-left">
+                    <img src="https://akamai.sscdn.co/letras/360x360/albuns/e/3/3/b/16379.jpg" alt="Capa Album" class="album-art-large" id="player-img">
+                    <div class="track-info">
+                        <h3 id="player-title">ACIMA DO SOL</h3>
+                        <p id="player-artist">SKANK</p>
+                    </div>
+
+                    <audio id="audioPlayer" src="https://audio.jukehost.co.uk/hLVLtUzNrU4IuphenLunuFwoU5XOqz6l"></audio>
+
+                    <div class="progress-container" onclick="seek(event)">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <div class="controls">
+                        <button><i class="fas fa-random"></i></button>
+                        <button><i class="fas fa-step-backward"></i></button>
+                        <button class="btn-play" id="playBtn" onclick="togglePlay()">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button><i class="fas fa-step-forward"></i></button>
+                        <button><i class="fas fa-redo"></i></button>
+                    </div>
+                </div>
+
+                <div class="player-right">
+                    <div class="tabs-header">
+                        <button class="tab-btn" onclick="openTab('tab-cifra', this)">VER CIFRA</button>
+                        <button class="tab-btn" onclick="openTab('tab-video', this)">COMO TOCAR</button>
+                        <button class="tab-btn active-tab" onclick="openTab('tab-escutar', this)">ESCUTAR</button>
+                        <button class="tab-btn" onclick="openTab('tab-letra', this)">LETRA</button>
+                    </div>
+
+                    <div id="tab-cifra" class="tab-content">
+                        <div class="cifra-text">
+[INTRO]
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+
+[PRIMEIRA PARTE]
+   <b>Am7</b>
+Assim ela já vai
+Achar o cara que lhe queira
+           <b>G</b>
+Como você não quis fazer
+         <b>Am7</b>
+Sim, eu sei que ela só vai
+Achar alguém pra vida inteira
+           <b>G</b>
+Como você não quis
+
+[SEGUNDA PARTE]
+     <b>Am7</b>
+Tão fácil perceber
+Que a sorte escolheu você
+        <b>G</b>
+E você cego nem nota
+        <b>Am7</b>
+Quando tudo ainda é nada
+Quando o dia é madrugada
+          <b>G</b>
+Você gastou sua cota
+
+        <b>Am7</b>
+Eu não posso te ajudar
+Esse caminho não há outro
+             <b>G</b>
+Que por você faça
+       <b>Am7</b>
+Eu queria insistir
+Mas o caminho só existe
+             <b>G</b>
+Quando você passa
+
+[REFRÃO]
+  <b>Am7</b>    <b>C</b>        <b>G</b>
+Uuuh, uuuuh, uuuh
+
+[TERCEIRA PARTE]
+        <b>Am7</b>
+Quando muito ainda é pouco
+Você quer infantil e louco
+         <b>G</b>
+Um sol acima do sol
+            <b>Am7</b>
+Mas quando sempre é sempre nunca
+Quando ao lado ainda é muito mais longe
+      <b>G</b>
+Que qualquer lugar
+
+[REFRÃO]
+       <b>Am7</b>
+Ô, um dia ela já vai
+Achar o cara que lhe queira
+           <b>G</b>
+Como você não quis fazer
+         <b>Am7</b>
+Sim, eu sei que ela só vai
+Achar alguém pra vida inteira
+           <b>G</b>
+Como você não quis
+
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+
+[QUARTA PARTE]
+      <b>Am7</b>
+Se a sorte lhe sorriu
+Porque não sorrir de volta
+           <b>G</b>
+Você nunca olha a sua volta
+      <b>Am7</b>
+Não quero estar sendo mal
+Moralista ou banal
+             <b>G</b>
+Aqui está o que me afligia
+
+[QUINTA PARTE]
+       <b>Am7</b>
+Ô, um dia ela já vai
+Achar o cara que lhe queira
+           <b>G</b>
+Como você não quis fazer
+         <b>Am7</b>
+Sim, eu sei que ela só vai
+Achar alguém pra vida inteira
+           <b>G</b>
+Como você não quis
+
+[REFRÃO FINAL]
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+  <b>Am7</b>    <b>C</b>      <b>G</b>
+Uuuh, uuuuh, uuuh
+
+----------------- ACORDES -----------------
+<b>Am7</b> = X 0 2 0 1 0
+<b>C</b>   = X 3 2 0 1 0
+<b>G</b>   = 3 2 0 0 0 3
+                        </div>
+                    </div>
+
+                    <div id="tab-video" class="tab-content">
+                        <iframe width="100%" height="100%" 
+                            src="https://www.youtube.com/watch?v=FUQEYl-iilo" 
+                            title="YouTube video player" frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div id="tab-escutar" class="tab-content active-content">
+                        <img src="https://s2.glbimg.com/szndRX_bWbGTIZo_Zila0V4o1Z0=/top/e.glbimg.com/og/ed/f/original/2017/11/24/evento6.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+                    </div>
+
+                    <div id="tab-letra" class="tab-content">
+                        <div class="lyrics-text">
+UUH, UUH, UUH
+UUH, UUH, UUH
+
+ASSIM ELA JÁ VAI
+ACHAR O CARA QUE LHE QUEIRA
+COMO VOCÊ NÃO QUIS FAZER
+SIM, EU SEI QUE ELA SÓ VAI
+ACHAR ALGUÉM PRA VIDA INTEIRA
+COMO VOCÊ NÃO QUIS
+
+TÃO FÁCIL PERCEBER
+QUE A SORTE ESCOLHEU VOCÊ
+E VOCÊ, CEGO, NEM NOTA
+QUANDO TUDO AINDA É NADA
+QUANDO O DIA É MADRUGADA
+VOCÊ GASTOU SUA COTA
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="my-music" class="fade-in">
+            <h2>Minhas Músicas</h2>
+            <div class="playlist-header">
+                <img src="https://i.scdn.co/image/ab676161000051749f0c70d55c26e9773d00b7b1" alt="Minha Playlist">
+                <div>
+                    <h3>MINHA PLAYLIST</h3>
+                    <p>RAUL SEIXAS, NIRVANA, SKANK...</p>
+                    <button class="add-music-btn" onclick="addMusic()">+ ADICIONAR MÚSICA</button>
+                </div>
+            </div>
+            <ul class="playlist-list" id="myPlaylist">
+                <li><span>Metamorfose Ambulante</span> <span>Raul Seixas</span></li>
+                <li><span>Come as You Are</span> <span>Nirvana</span></li>
+            </ul>
+        </section>
+
+        <section id="cifras" class="fade-in">
+            <h2>Minhas Cifras</h2>
+            <div class="music-grid">
+                <div class="music-card">
+                    <img src="https://akamai.sscdn.co/uploadfile/letras/albuns/6/0/a/0/262601715606697.jpg" alt="Beatles">
+                    <h3>THE BEATLES</h3>
+                    <p>COLEÇÃO COMPLETA</p>
+                </div>
+                <div class="music-card">
+                    <img src="https://akamai.sscdn.co/uploadfile/letras/fotos/f/d/e/a/fdea0e4eb70dab74e04513eb73a45a07.jpg" alt="Raimundos">
+                    <h3>MULHER DE FASES</h3>
+                    <p>RAIMUNDOS</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MELODEFY. TODOS OS DIREITOS RESERVADOS.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
